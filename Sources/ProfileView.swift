@@ -37,6 +37,8 @@ struct ProfileView: View {
                 }
             }
             .padding()
+            .frame(width: UIScreen.main.bounds.width)
+            .clipped()
         }
         .background(Theme.bg.ignoresSafeArea())
         .navigationTitle(model.riotID.name)

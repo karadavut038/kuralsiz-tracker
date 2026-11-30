@@ -38,6 +38,8 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Text("Sürüm \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?")")
+                        .font(.caption.bold())
                     Text("Veriler HenrikDev (resmi olmayan Valorant API) ve valorant-api.com üzerinden gelir. Riot Games ile bağlantılı değildir.")
                         .font(.caption)
                         .foregroundColor(Theme.muted)

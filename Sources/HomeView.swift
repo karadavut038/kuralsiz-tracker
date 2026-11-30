@@ -46,6 +46,8 @@ struct HomeView: View {
                     }
                 }
                 .padding()
+                .frame(width: UIScreen.main.bounds.width)
+                .clipped()
             }
             .background(Theme.bg.ignoresSafeArea())
             .navigationDestination(for: RiotID.self) { id in

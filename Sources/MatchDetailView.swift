@@ -24,6 +24,8 @@ struct MatchDetailView: View {
                 }
             }
             .padding()
+            .frame(width: UIScreen.main.bounds.width)
+            .clipped()
         }
         .background(Theme.bg.ignoresSafeArea())
         .navigationTitle(match.metadata.map?.name ?? "Maç")
