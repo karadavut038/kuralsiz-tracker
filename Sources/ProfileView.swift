@@ -88,8 +88,10 @@ struct ProfileView: View {
 
     private var banner: some View {
         ZStack(alignment: .bottomLeading) {
-            RemoteImage(url: Assets.cardWide(model.account?.card), contentMode: .fill)
+            Color.clear
+                .frame(maxWidth: .infinity)
                 .frame(height: 130)
+                .overlay(RemoteImage(url: Assets.cardWide(model.account?.card), contentMode: .fill))
                 .clipped()
                 .overlay(LinearGradient(colors: [.clear, Theme.bg.opacity(0.95)],
                                         startPoint: .top, endPoint: .bottom))
@@ -459,8 +461,10 @@ struct MapsTab: View {
             if maps.isEmpty { EmptyNote(text: "Harita verisi yok.") }
             ForEach(maps) { m in
                 ZStack(alignment: .leading) {
-                    RemoteImage(url: m.iconURL, contentMode: .fill)
+                    Color.clear
+                        .frame(maxWidth: .infinity)
                         .frame(height: 76)
+                        .overlay(RemoteImage(url: m.iconURL, contentMode: .fill))
                         .clipped()
                         .overlay(LinearGradient(colors: [Theme.bg.opacity(0.95), Theme.bg.opacity(0.35)],
                                                 startPoint: .leading, endPoint: .trailing))

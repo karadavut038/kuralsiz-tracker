@@ -43,8 +43,10 @@ struct MatchDetailView: View {
     private func header(myTeam: Match.Team?) -> some View {
         let won = myTeam?.won == true
         return ZStack {
-            RemoteImage(url: Assets.mapImage(match.metadata.map?.id), contentMode: .fill)
+            Color.clear
+                .frame(maxWidth: .infinity)
                 .frame(height: 120)
+                .overlay(RemoteImage(url: Assets.mapImage(match.metadata.map?.id), contentMode: .fill))
                 .clipped()
                 .overlay(Color.black.opacity(0.5))
 
