@@ -1,0 +1,43 @@
+name: IPA Oluştur
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen kur
+        run: brew install xcodegen
+
+      - name: Xcode projesini oluştur
+        run: xcodegen generate
+
+      - name: Derle (imzasız)
+        run: |
+          xcodebuild \
+            -project KuralsizTracker.xcodeproj \
+            -target KuralsizTracker \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: IPA paketle
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/KuralsizTracker.app Payload/
+          zip -qry KuralsizTracker.ipa Payload
+
+      - name: IPA'yı yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: KuralsizTracker-IPA
+          path: KuralsizTracker.ipa
