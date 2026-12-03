@@ -1,0 +1,31 @@
+{
+  "name": "kuralsiz-tracker",
+  "productName": "Kuralsiz",
+  "version": "2.0.0",
+  "description": "KURALSIZ Valorant Tracker",
+  "author": "karadavut038",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.karadavut.kuralsiztracker",
+    "productName": "Kuralsiz",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "web/**/*"],
+    "win": { "icon": "build/icon.ico" },
+    "portable": { "artifactName": "Kuralsiz-Portable-${version}.exe" },
+    "nsis": {
+      "artifactName": "Kuralsiz-Kurulum-${version}.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Kuralsız"
+    }
+  }
+}

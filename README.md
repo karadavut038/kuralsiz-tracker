@@ -1,24 +1,17 @@
-# KURALSIZ – Valorant Tracker (iOS)
+# KURALSIZ – Valorant Tracker 2.0
 
-Kendi tasarımımız olan Valorant tracker. Herhangi bir oyuncuyu İsim#Etiket ile ara;
-rank, RR, son 10 maç, K/D, HS%, ACS, ADR görünür. Maç detayında skor tablosundaki
-oyunculara dokununca onların profili açılır. Favoriler ve son aramalar kaydedilir.
+Tek arayüz, iki platform:
 
-## 1) API anahtarı (ücretsiz, 2 dk)
-1. HenrikDev Discord sunucusuna gir: https://discord.com/invite/X3GaVkX2YN
-2. Doğrulamayı yap
-3. `#get-a-key` kanalında listeden **VALORANT (Basic Key)** seç
-4. Bot `HDEV-...` ile başlayan anahtarı verir. Uygulamada Ayarlar → yapıştır.
+- `web/` – Uygulamanın kendisi (HTML/CSS/JS). İki platformda da aynı kod çalışır.
+- `ios/` – iPhone kabuğu (Swift + WKWebView). GitHub Actions **iPhone IPA** iş akışı imzasız IPA üretir.
+- `desktop/` – PC kabuğu (Electron). GitHub Actions **PC (Windows)** iş akışı kurulum ve portable EXE üretir.
 
-## 2) IPA oluşturma (GitHub Actions)
-1. GitHub'da yeni bir repo aç (örn. `kuralsiz-tracker`)
-2. Bu klasörün içindeki her şeyi (gizli `.github` klasörü dahil) repoya yükle
-3. Actions sekmesi → **IPA Oluştur** → otomatik çalışır (ya da "Run workflow")
-4. Bitince Artifacts kısmından `KuralsizTracker-IPA` indir, içinden `.ipa` çıkar
+## Kurulum
+1. Actions sekmesinde son başarılı çalıştırmayı aç.
+2. iPhone için `Kuralsiz-iPhone-IPA`, PC için `Kuralsiz-PC-Windows` dosyasını indir.
+3. IPA'yı sertifikanla imzalayıp kur. PC'de `Kuralsiz-Kurulum-2.0.exe` (kurulumlu) ya da `Kuralsiz-Portable-2.0.exe` (kurulumsuz) çalıştır.
+4. Uygulamada Ayarlar → HenrikDev API anahtarını yapıştır → Kaydet.
 
-## 3) Telefona yükleme
-İmzasız IPA'yı her zamanki gibi kendi sertifikanla imzalayıp yükle.
+API anahtarı: https://api.henrikdev.xyz/dashboard → API Keys → Generate New Key (Valorant, Standard).
 
----
-Veriler HenrikDev (resmi olmayan Valorant API) ve valorant-api.com'dan gelir.
-Riot Games ile bağlantılı değildir.
+Veriler HenrikDev (resmi olmayan Valorant API) ve valorant-api.com'dan gelir. Riot Games ile bağlantılı değildir.

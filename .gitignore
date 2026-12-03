@@ -1,0 +1,7 @@
+desktop/web/
+desktop/node_modules/
+desktop/dist/
+ios/build/
+ios/*.xcodeproj/
+ios/Info.plist
+ios/Payload/
